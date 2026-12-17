@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Crazy Cattle 3D</title>
+<script id="ccResetOnce">
+// Reinicio de progreso UNA SOLA VEZ (actualización de la inflación): la primera vez que un jugador entra con esta versión se borran monedas,
+// skins, stickers, estadísticas, misiones, logros y bonus diario. Luego se marca para no volver a hacerlo nunca más.
+// Se conservan: nombre, idioma, volumen, disposición de botones y datos de salas.
+(()=>{try{const F='cc_reset_inflacion_v1';if(localStorage.getItem(F))return;
+['cc_coins','cc_awd','cc_awm','cc_own','cc_eq','cc_ownS','cc_slots','cc_free','cc_st','cc_q','cc_ach','cc_dly','cc_time'].forEach(k=>localStorage.removeItem(k));
+localStorage.setItem(F,'1')}catch(e){}})();
+</script>
 <meta name="claude:search" content="Juego 3D de ovejas chocadoras: conduce una oveja en una arena circular, embiste a las demás para voltearlas y sé la última en pie. Incluye joystick táctil y botones sin texto (saltar, balar, embestida) que puedes mover y cambiar de tamaño, 3 niveles y versión web de Crazy Cattle 3D.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
