@@ -7507,4 +7507,45 @@ const P=CanvasRenderingContext2D.prototype;
 walk(document.body);
 })();
 </script>
+<script id="ccStatsApi">
+// Envia las estadisticas del jugador a la API (players) para que el bot pueda consultarlas.
+(()=>{
+  const URL_API = /discordsays\.com$/.test(location.hostname)
+    ? location.origin + '/supabase/functions/v1/players'
+    : 'https://jwnhdaqkgspxgycikdfq.supabase.co/functions/v1/players';
+  const ls = k => { try { return localStorage.getItem(k) } catch(e) { return null } };
+  const num = k => { const v = +(ls(k)||0); return Number.isFinite(v) ? v : 0 };
+  const arr = k => { try { const v = JSON.parse(ls(k)||'[]'); return Array.isArray(v) ? v : [] } catch(e) { return [] } };
+  const obj = k => { try { const v = JSON.parse(ls(k)||'{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {} } catch(e) { return {} } };
+  let last = 0, busy = false;
+  function payload(){
+    const name = String(ls('cc_username')||'').trim();
+    if (!name || name === 'Jugador') return null;
+    return { name, snapshot: {
+      v: 1,
+      time_seconds: num('cc_time'),
+      coins: num('cc_coins'),
+      st: obj('cc_st'),
+      q: obj('cc_q'),
+      ach: arr('cc_ach'),
+      dly: obj('cc_dly'),
+      skins: arr('cc_own'),
+      stickers: arr('cc_ownS')
+    }};
+  }
+  function enviar(force){
+    const now = Date.now();
+    if (busy) return;
+    if (!force && now - last < 60000) return;
+    const body = payload(); if (!body) return;
+    last = now; busy = true;
+    fetch(URL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true })
+      .catch(()=>{}).finally(()=>{ busy = false });
+  }
+  try { enviar(true); } catch(e) {}
+  setInterval(()=>enviar(false), 30000);
+  addEventListener('pagehide', ()=>enviar(true));
+  document.addEventListener('visibilitychange', ()=>{ if (document.hidden) enviar(true); else enviar(false); });
+})();
+</script>
 </body></html>
