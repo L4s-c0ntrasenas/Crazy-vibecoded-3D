@@ -4835,7 +4835,7 @@ const COIN_N=10,COIN_T=180,SKIN_P=20; // 10 monedas cada 3 min jugados (se pagan
 const COINSVG='<svg class="ci" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd24a" stroke="#8a5a00" stroke-width="2"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#c98a00" stroke-width="1.6"/></svg>';
 const SHEEPSVG='<svg viewBox="0 0 60 70" style="width:80%;height:80%"><g fill="#f4f1e8" stroke="#333" stroke-width="2"><circle cx="18" cy="28" r="11"/><circle cx="30" cy="22" r="12"/><circle cx="42" cy="28" r="11"/><circle cx="22" cy="40" r="11"/><circle cx="38" cy="40" r="11"/></g><ellipse cx="30" cy="38" rx="9" ry="11" fill="#e9dccb" stroke="#333" stroke-width="2"/><circle cx="26" cy="35" r="1.6" fill="#222"/><circle cx="34" cy="35" r="1.6" fill="#222"/><rect x="21" y="52" width="4" height="12" rx="2" fill="#333"/><rect x="35" y="52" width="4" height="12" rx="2" fill="#333"/></svg>';
 const SKO=[-1,2,3,4,5,1,0,6,7,8,9]; // -1 = oveja clásica (gratis); 0-9 = índices de A.sk (6-9: nuevas, 40 monedas)
-const PR=k=>k>=6?40:SKIN_P;
+const PRS={};const PR=k=>PRS[k]??(k>=6?40:SKIN_P);
 let coins=0,awd=0,awm=0,own=[],EQ=-1;
 try{coins=+localStorage.getItem('cc_coins')||0;awd=+localStorage.getItem('cc_awd')||0;{const a2=localStorage.getItem('cc_awm');awm=a2===null?awd*5:(+a2||0)}own=JSON.parse(localStorage.getItem('cc_own')||'[]');EQ=+(localStorage.getItem('cc_eq')??-1)}catch(e){}
 if(!Array.isArray(own))own=[];if(!own.includes(EQ))EQ=-1;
@@ -4852,7 +4852,7 @@ const GLK=A.sk.length;A.sk.push("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQAB
 I.es.sn[GLK]='???';I.en.sn[GLK]='???';
 // ---- skins subidas desde la web (skins.json) ----
 try{const x=new XMLHttpRequest();x.open('GET','skins.json?t='+Date.now(),false);x.send();
- if(x.status===200)for(const q of JSON.parse(x.responseText)){const k=A.sk.length;A.sk.push(q.file);SKO.push(k);I.es.sn[k]=I.en.sn[k]=q.name}}catch(e){console.warn('skins.json',e)}
+ if(x.status===200)for(const q of JSON.parse(x.responseText)){const k=A.sk.length;A.sk.push(q.file);SKO.push(k);if(q.price)PRS[k]=q.price;I.es.sn[k]=I.en.sn[k]=q.name}}catch(e){console.warn('skins.json',e)}
 // ---- DEBUG (solo creador Los_equisde): monedas infinitas para probar la tienda ----
 // Con monedas infinitas: comprar no cuesta nada, no hay cooldown de stickers y lo comprado así queda marcado en FREE para poder quitarlo.
 let INF_FLAG=false,FREE={sk:[],st:[]};
@@ -5008,7 +5008,7 @@ $('pkC').addEventListener('pointerup',e=>{e.preventDefault();closePick()});
 $('stkPick').addEventListener('pointerup',e=>{if(e.target===$('stkPick')){e.preventDefault();closePick()}});
 function renderShop(){const g=$('sg'),st0=g.scrollTop;g.innerHTML='';
  $('tabSk').classList.toggle('on',shopTab==='sk');$('tabSt').classList.toggle('on',shopTab==='st');
- $('si').textContent=shopTab==='st'?T('stkInfo')(STK_P):T('sinfo')(COIN_N,COIN_T/60,SKIN_P+'–40');
+ $('si').textContent=shopTab==='st'?T('stkInfo')(STK_P):T('sinfo')(COIN_N,COIN_T/60,SKIN_P+'+');
  if(shopTab==='st'){renderStickers(g,st0);return}
  if(pvK!==null){$('pvn').textContent=pvK<0?T('sdef'):T('sn')[pvK];$('pvb').textContent='✓ '+T('pvon')}
  (own.includes(GLK)?SKO.concat([GLK]):SKO).forEach(k=>{const d=document.createElement('div');d.className='sk'+(EQ===k?' on':'');
@@ -5028,7 +5028,7 @@ function renderShop(){const g=$('sg'),st0=g.scrollTop;g.innerHTML='';
   vb.addEventListener('pointerup',e=>{e.preventDefault();if(pvK===k)pvClose();else pvShow(k);renderShop()});
   pv.addEventListener('pointerup',e=>{e.preventDefault();if(pvK!==k){pvShow(k);renderShop()}});
   d.append(pv,nm,sid,bt,vb);if(k>=0&&has&&FREE.sk.includes(k))d.appendChild(freeBtn(()=>rmFreeSk(k)));g.appendChild(d)});g.scrollTop=st0}
-function shopTxt(){$('tabSk').textContent=T('tabSk');$('tabSt').textContent=T('tabSt');$('t_shop').textContent=T('shop');$('st').textContent=T('shop');$('phl').textContent=T('home');$('si').textContent=T('sinfo')(COIN_N,COIN_T/60,SKIN_P+'–40');updCoins();renderShop()}
+function shopTxt(){$('tabSk').textContent=T('tabSk');$('tabSt').textContent=T('tabSt');$('t_shop').textContent=T('shop');$('st').textContent=T('shop');$('phl').textContent=T('home');$('si').textContent=T('sinfo')(COIN_N,COIN_T/60,SKIN_P+'+');updCoins();renderShop()}
 $('shopb').addEventListener('pointerup',e=>{e.preventDefault();renderShop();$('shop').style.display='flex'});
 $('sclose').addEventListener('pointerup',e=>{e.preventDefault();pvClose();$('shop').style.display='none'});
 // ---- ruleta de stickers en partida (estilo emotes de Fortnite) ----

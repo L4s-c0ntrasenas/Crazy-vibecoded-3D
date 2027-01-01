@@ -5,6 +5,7 @@
 <h2>Subir skin</h2>
 <form id="f">
 <input name="nombre" placeholder="Nombre de la skin" maxlength="30" required>
+<input name="precio" type="number" min="1" max="999" value="40" placeholder="Precio en monedas" required>
 <input name="skin" type="file" accept="image/png,image/jpeg" required>
 <button>Enviar solicitud</button>
 </form>
@@ -35,13 +36,14 @@ async function cargar(){
     for(const s of items){
       const caja=crear('div',{className:'s'});
       const nombre=crear('input',{value:s.name,maxLength:30});
+      const precio=crear('input',{type:'number',min:1,max:999,value:s.price});
       const boton=(texto,ruta)=>crear('button',{textContent:texto,onclick:async()=>{
         const botones=caja.querySelectorAll('button');botones.forEach(b=>b.disabled=true);
-        const d=new FormData();d.append('id',s.id);d.append('nombre',nombre.value);
+        const d=new FormData();d.append('id',s.id);d.append('nombre',nombre.value);d.append('precio',precio.value);
         try{await llamar(ruta,d);caja.remove();am.textContent=ruta==='/aceptar'?'Skin aceptada':'Skin rechazada'}
         catch(x){am.textContent=x.message;botones.forEach(b=>b.disabled=false)}
       }});
-      caja.append(crear('img',{src:s.img}),nombre,boton('✔ Aceptar','/aceptar'),boton('✖ Rechazar','/rechazar'));
+      caja.append(crear('img',{src:s.img}),nombre,precio,boton('✔ Aceptar','/aceptar'),boton('✖ Rechazar','/rechazar'));
       lista.append(caja);
     }
   }catch(x){am.textContent=x.message}
