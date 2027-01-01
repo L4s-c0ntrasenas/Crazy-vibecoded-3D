@@ -1,53 +1,118 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Subir skin</title>
-<style>body{font-family:sans-serif;max-width:360px;margin:24px auto;padding:0 16px}input,button{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:10px;font-size:16px}img{max-width:100%}.s{border:1px solid #999;border-radius:8px;padding:10px;margin:12px 0}</style>
-<h2>Subir skin</h2>
-<form id="f">
-<input name="nombre" placeholder="Nombre de la skin" maxlength="30" required>
-<input name="precio" type="number" min="1" max="999" value="40" placeholder="Precio en monedas" required>
-<input name="skin" type="file" accept="image/png,image/jpeg" required>
-<button>Enviar solicitud</button>
+<title>Subir skin o sticker</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:500 17px 'Baloo 2',system-ui,sans-serif;color:#33240f;background:linear-gradient(#8fd3ff 0,#d9f2ff 260px,#6fbf3f 260px,#3f8f2a) no-repeat #3f8f2a}
+main{max-width:420px;margin:auto;padding:20px 14px 32px}
+h1{margin:0;text-align:center;font-size:34px;line-height:1.1;color:#fff;text-shadow:0 3px 0 #2d6da3}
+header p{text-align:center;margin:6px 0 16px}
+.panel,details,.s{background:#fff6dc;border:4px solid #8a5a2b;border-radius:18px;padding:16px;box-shadow:0 6px 0 #5c3a18}
+fieldset{border:0;padding:0;margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:block;text-align:center;padding:10px;border:3px solid #8a5a2b;border-radius:12px;cursor:pointer;font-weight:800}
+fieldset input:checked+span{background:#ffd24a}
+label{display:block;font-weight:800;margin-top:10px}
+input:not([type=radio]):not([type=file]),button{width:100%;font:inherit;padding:10px 12px;margin-top:4px;border-radius:12px;border:3px solid #c9a46a;background:#fff;color:inherit}
+#zona{display:block;text-align:center;border:3px dashed #8a5a2b;border-radius:14px;padding:18px;cursor:pointer;background:#fff}
+#zona.lista{border-style:solid;border-color:#3f8f2a}
+#zona small{display:block;font-size:14px}
+#zona input{position:absolute;opacity:0;width:1px;height:1px}
+img{display:block;max-width:100%;max-height:180px;margin:8px auto;border-radius:8px}
+[hidden]{display:none}
+button{margin-top:14px;font-weight:800;border:0;background:#3f9b2f;color:#fff;box-shadow:0 4px 0 #255f1b;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:none}
+button:disabled{opacity:.5}
+:focus-visible,#zona:focus-within,fieldset input:focus-visible+span{outline:3px solid #1565c0;outline-offset:2px}
+.aviso{font-weight:800;text-align:center;padding:8px;border-radius:10px;background:#fff}
+.aviso:empty{display:none}
+.aviso.ok{background:#d9f2c9;color:#1f5215}
+.aviso.mal{background:#fbd9d3;color:#8c2113}
+.ayuda{font-size:15px;margin:10px 0 0}
+details{margin-top:22px}
+summary{cursor:pointer;font-weight:800}
+.s{margin-top:14px;box-shadow:none}
+.s b{display:block;text-align:center}
+.s button+button{background:#c9422f;box-shadow:0 4px 0 #83261a}
+</style>
+<main>
+<header><h1>Taller de ovejas</h1><p>Mandá tu skin o sticker. Un admin lo revisa antes de que salga en la tienda.</p></header>
+<form id="f" class="panel">
+<fieldset>
+<label><input type="radio" name="tipo" value="skin" checked><span>Skin</span></label>
+<label><input type="radio" name="tipo" value="sticker"><span>Sticker</span></label>
+</fieldset>
+<label id="zona"><span id="txt">Tocá para elegir una imagen</span><img id="prev" alt="Vista previa" hidden><small>PNG o JPG de menos de 500 KB</small><input name="skin" type="file" accept="image/png,image/jpeg" required></label>
+<p id="ayuda" class="ayuda">Usá una imagen con el costado y el frente de la oveja.</p>
+<label>Nombre<input name="nombre" placeholder="Por ejemplo: Oveja pirata" maxlength="30" required></label>
+<label>Precio en monedas<input name="precio" type="number" min="1" max="999" value="40" required></label>
+<button>Enviar para revisión</button>
+<p id="m" class="aviso" role="status"></p>
 </form>
-<p id="m"></p>
 <details>
-<summary>Admin</summary>
-<input id="clave" type="password" placeholder="Clave de admin">
+<summary>Soy admin</summary>
+<label>Clave de admin<input id="clave" type="password"></label>
 <button id="ver">Ver solicitudes</button>
-<p id="am"></p>
+<p id="am" class="aviso" role="status"></p>
 <div id="lista"></div>
 </details>
+</main>
 <script>
+const aviso=(el,texto,tipo='')=>{el.textContent=texto;el.className='aviso '+tipo};
 const API='https://jwnhdaqkgspxgycikdfq.supabase.co/functions/v1/skins'.replace(/\/$/,'');
 async function llamar(ruta,body){
   const r=await fetch(API+ruta,{method:body?'POST':'GET',body,headers:ruta==='/enviar'?{}:{'X-Admin':clave.value}});
   if(!r.ok)throw new Error(await r.text());
   return r;
 }
-f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;m.textContent='Enviando…';
-  try{m.textContent=await(await llamar('/enviar',new FormData(f))).text();f.reset()}catch(x){m.textContent=x.message}
-  b.disabled=false};
+f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');
+  if(f.skin.files[0].size>500000)return aviso(m,'La imagen pesa más de 500 KB. Achicala y volvé a elegirla.','mal');
+  b.disabled=true;b.textContent='Enviando…';aviso(m,'');
+  try{const r=await llamar('/enviar',new FormData(f));aviso(m,await r.text(),'ok');f.reset()}catch(x){aviso(m,fallo(x),'mal')}
+  b.disabled=false;b.textContent='Enviar para revisión'};
+const fallo=x=>x instanceof TypeError?'No hay conexión con el servidor. Probá de nuevo.':x.message;
+const vista=(archivo)=>{if(prev.src)URL.revokeObjectURL(prev.src);prev.hidden=!archivo;zona.classList.toggle('lista',!!archivo);
+  if(archivo)prev.src=URL.createObjectURL(archivo);else prev.removeAttribute('src');
+  txt.textContent=archivo?'Tocá para cambiar la imagen':'Tocá para elegir una imagen'};
+f.skin.onchange=()=>vista(f.skin.files[0]);
+f.addEventListener('reset',()=>vista());
+f.addEventListener('change',e=>{if(e.target.name!=='tipo')return;const st=e.target.value==='sticker';
+  f.precio.value=st?60:40;ayuda.innerHTML=st?'Queda mejor un PNG cuadrado con fondo transparente.':ayudaSkin});
+const ayudaSkin=ayuda.innerHTML;
+f.addEventListener('reset',()=>ayuda.innerHTML=ayudaSkin);
 const crear=(tag,props)=>Object.assign(document.createElement(tag),props);
+const pendientes=()=>{const n=lista.children.length;return n?n+(n===1?' solicitud pendiente':' solicitudes pendientes'):'No hay solicitudes por revisar.'};
 async function cargar(){
-  lista.textContent='';am.textContent='Cargando…';
+  if(!clave.value)return aviso(am,'Escribí la clave de admin.','mal');
+  lista.textContent='';ver.disabled=true;aviso(am,'Cargando…');
   try{
     const items=await(await llamar('/lista')).json();
-    am.textContent=items.length?items.length+' pendiente(s)':'No hay solicitudes';
     for(const s of items){
+      const tipo=s.kind==='sticker'?'Sticker':'Skin';
       const caja=crear('div',{className:'s'});
       const nombre=crear('input',{value:s.name,maxLength:30});
       const precio=crear('input',{type:'number',min:1,max:999,value:s.price});
-      const boton=(texto,ruta)=>crear('button',{textContent:texto,onclick:async()=>{
-        const botones=caja.querySelectorAll('button');botones.forEach(b=>b.disabled=true);
+      const campo=(texto,input)=>{const l=crear('label',{textContent:texto});l.append(input);return l};
+      const boton=(texto,ruta)=>crear('button',{textContent:texto,onclick:async e=>{
+        const b=e.target;
+        // rechazar borra la solicitud: pide un segundo toque
+        if(ruta==='/rechazar'&&!b.dataset.seguro){b.dataset.seguro=1;b.textContent='Tocá otra vez para rechazar';
+          setTimeout(()=>{delete b.dataset.seguro;b.textContent=texto},4000);return}
+        const botones=caja.querySelectorAll('button');botones.forEach(x=>x.disabled=true);
         const d=new FormData();d.append('id',s.id);d.append('nombre',nombre.value);d.append('precio',precio.value);
-        try{await llamar(ruta,d);caja.remove();am.textContent=ruta==='/aceptar'?'Skin aceptada':'Skin rechazada'}
-        catch(x){am.textContent=x.message;botones.forEach(b=>b.disabled=false)}
+        try{await llamar(ruta,d);caja.remove();
+          aviso(am,'Solicitud de '+tipo.toLowerCase()+(ruta==='/aceptar'?' aceptada. ':' rechazada. ')+pendientes(),'ok')}
+        catch(x){aviso(am,fallo(x),'mal');botones.forEach(x=>x.disabled=false)}
       }});
-      caja.append(crear('img',{src:s.img}),nombre,precio,boton('✔ Aceptar','/aceptar'),boton('✖ Rechazar','/rechazar'));
+      caja.append(crear('b',{textContent:tipo}),crear('img',{src:s.img,alt:s.name}),campo('Nombre',nombre),campo('Precio en monedas',precio),boton('Aceptar','/aceptar'),boton('Rechazar','/rechazar'));
       lista.append(caja);
     }
-  }catch(x){am.textContent=x.message}
+    aviso(am,pendientes());
+  }catch(x){aviso(am,fallo(x),'mal')}
+  ver.disabled=false;
 }
+clave.onkeydown=e=>{if(e.key==='Enter')cargar()};
 ver.onclick=cargar;
 </script>
 </html>
