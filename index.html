@@ -4700,7 +4700,7 @@ function gemBrain(s,dt){
 function gemSendChat(text){if(!GEM){console.info('DEBUG','Primero añadí el bot Gemini');return false}gemChat=String(text).slice(0,140);gemNextAt=0;gemLogAdd(playerUserName||'CREADOR',gemChat,'u');return true}
 function mpSetRemoteSkin(s,skinId){
  if(!s||tvt||typeof skinId!=='string'||!/^CC-SKIN-V1-\d{2}$/.test(skinId))return; // en equipos manda el color del equipo
- const n=Number(skinId.slice(-2)),k=n-1;if(n<0||(n>10&&n!==12)||s.mpSkinId===skinId)return;
+ const n=Number(skinId.slice(-2)),k=n-1;if(n<0||n===11||n>A.sk.length||s.mpSkinId===skinId)return;
  if(k<0){s.gk=false;if(s.mpSkinId){sc.remove(s.m);s.m=sheepM.clone(true);sc.add(s.m)}}else skinS(s,k);
  s.mpSkinId=skinId;
 }
