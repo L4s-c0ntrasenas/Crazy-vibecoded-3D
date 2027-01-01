@@ -7508,20 +7508,36 @@ walk(document.body);
 })();
 </script>
 <script id="ccStatsApi">
-// Envia las estadisticas del jugador a la API (players) para que el bot pueda consultarlas.
+// Envia las estadisticas del jugador a la API (players) con su ID de jugador.
 (()=>{
   const URL_API = /discordsays\.com$/.test(location.hostname)
     ? location.origin + '/supabase/functions/v1/players'
     : 'https://jwnhdaqkgspxgycikdfq.supabase.co/functions/v1/players';
   const ls = k => { try { return localStorage.getItem(k) } catch(e) { return null } };
+  const set = (k, v) => { try { localStorage.setItem(k, String(v)) } catch(e) {} };
   const num = k => { const v = +(ls(k)||0); return Number.isFinite(v) ? v : 0 };
   const arr = k => { try { const v = JSON.parse(ls(k)||'[]'); return Array.isArray(v) ? v : [] } catch(e) { return [] } };
   const obj = k => { try { const v = JSON.parse(ls(k)||'{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {} } catch(e) { return {} } };
   let last = 0, busy = false;
+  function pintarId(){
+    let el = document.getElementById('ccPid');
+    if (!el) {
+      const box = document.getElementById('namebox');
+      if (!box) return;
+      el = document.createElement('div');
+      el.id = 'ccPid';
+      el.style.cssText = 'margin-top:6px;font:700 12px system-ui,sans-serif;color:#cfe8b8;text-align:center';
+      box.appendChild(el);
+    }
+    const id = Math.floor(+ls('cc_pid')||0);
+    el.textContent = id ? 'TU ID DE JUGADOR: #' + id : 'TU ID DE JUGADOR: se asigna al guardar';
+  }
   function payload(){
     const name = String(ls('cc_username')||'').trim();
-    if (!name || name === 'Jugador') return null;
-    return { name, snapshot: {
+    const id = Math.floor(+ls('cc_pid')||0);
+    const okName = name && name !== 'Jugador' ? name : '';
+    if (!id && !okName) return null;
+    return { id: id || null, name: okName, snapshot: {
       v: 1,
       time_seconds: num('cc_time'),
       coins: num('cc_coins'),
@@ -7540,10 +7556,12 @@ walk(document.body);
     const body = payload(); if (!body) return;
     last = now; busy = true;
     fetch(URL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true })
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (j && j.id) { set('cc_pid', j.id); pintarId(); } })
       .catch(()=>{}).finally(()=>{ busy = false });
   }
-  try { enviar(true); } catch(e) {}
-  setInterval(()=>enviar(false), 30000);
+  try { pintarId(); enviar(true); } catch(e) {}
+  setInterval(()=>{ enviar(false); pintarId(); }, 30000);
   addEventListener('pagehide', ()=>enviar(true));
   document.addEventListener('visibilitychange', ()=>{ if (document.hidden) enviar(true); else enviar(false); });
 })();
