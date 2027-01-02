@@ -1,32 +1,27 @@
-// Service worker del actualizador beta (privado).
-// Sirve la copia local de index.html cuando el beta test esta desbloqueado.
-const CACHE = 'cc-beta-updater-v1';
-const KEY = (name) => new URL('__cc_beta_' + name, self.registration.scope).href;
+// Service worker for the public game updater.
+// It serves the locally cached index.html, which the page updater keeps up to date.
+const CACHE = 'cc-game-updater-v2';
+const OLD_CACHE = 'cc-beta-updater-v1';
+const KEY = (name) => new URL('__cc_up_' + name, self.registration.scope).href;
 
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  try { await caches.delete(OLD_CACHE); } catch (_) {}
+  await self.clients.claim();
+})()));
 
 self.addEventListener('message', (e) => {
   const d = e.data || {};
   const reply = (v) => { try { if (e.ports && e.ports[0]) e.ports[0].postMessage(v); } catch (_) {} };
-  if (d.type === 'cc-beta-set' && typeof d.html === 'string') {
+  if (d.type === 'cc-up-set' && typeof d.html === 'string') {
     e.waitUntil((async () => {
       try {
         const c = await caches.open(CACHE);
         await c.put(KEY('html'), new Response(d.html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
-        await c.put(KEY('flag'), new Response('1'));
         reply(true);
       } catch (err) { reply(false); }
     })());
-  } else if (d.type === 'cc-beta-off') {
-    e.waitUntil((async () => {
-      try {
-        const c = await caches.open(CACHE);
-        await c.delete(KEY('flag'));
-        reply(true);
-      } catch (err) { reply(false); }
-    })());
-  } else if (d.type === 'cc-beta-clear') {
+  } else if (d.type === 'cc-up-clear') {
     e.waitUntil((async () => {
       try {
         await caches.delete(CACHE);
@@ -47,11 +42,8 @@ self.addEventListener('fetch', (e) => {
   e.respondWith((async () => {
     try {
       const c = await caches.open(CACHE);
-      const flag = await c.match(KEY('flag'));
-      if (flag) {
-        const html = await c.match(KEY('html'));
-        if (html) return html;
-      }
+      const html = await c.match(KEY('html'));
+      if (html) return html;
     } catch (err) {}
     return fetch(req);
   })());
