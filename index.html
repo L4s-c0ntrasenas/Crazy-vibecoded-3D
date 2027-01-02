@@ -316,6 +316,26 @@ body.editing #menu{display:none!important}
 #ccPublicClose{width:100%;margin-top:12px}
 @media(max-width:420px){#ccPublicCard{padding:13px}.ccPublicRoom{align-items:flex-start}.ccPublicRoom button{padding:9px;font-size:12px}}
 </style>
+<style id="betaCss">
+#betaBtn{flex:none;width:min(88vw,360px);min-height:46px;padding:11px 16px;border:2px solid #ffd24a;border-radius:12px;background:#261f08;color:#ffd24a;font:900 15px 'Arial Black',sans-serif;box-shadow:0 4px 0 #8a6a12;cursor:pointer}
+#betaBtn:active{transform:translateY(4px);box-shadow:none}
+#betaPanel{display:none;position:fixed;inset:0;z-index:99980;align-items:center;justify-content:center;background:rgba(4,8,14,.82);padding:16px}
+#betaPanel.on{display:flex}
+#betaBox{width:min(92vw,380px);background:#141b25;border:2px solid #ffd24a;border-radius:16px;padding:18px;font:700 14px system-ui,Arial,sans-serif;color:#fff;display:flex;flex-direction:column;gap:10px;text-align:center}
+#betaBox h2{margin:0;font:900 20px 'Arial Black',sans-serif;color:#ffd24a}
+#betaKey{width:100%;padding:11px 12px;border:2px solid #fff;border-radius:10px;background:#000;color:#fff;font:700 15px system-ui,Arial,sans-serif;text-align:center;outline:none;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#betaRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#betaRow button{flex:1 1 100px;padding:10px 12px;border-radius:10px;border:2px solid #fff;font:900 13px 'Arial Black',sans-serif;cursor:pointer;background:#2a3546;color:#fff}
+#betaOk{background:#2d9b45;box-shadow:0 3px 0 #145b27}
+#betaLock{background:#8a2b2b}
+#betaMsg{font:700 12px system-ui,Arial,sans-serif;color:#cfe8b8;min-height:16px}
+#betaLoad{display:none;position:fixed;inset:0;z-index:99990;background:#0a0e14;color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;text-align:center}
+#betaLoad.on{display:flex}
+#betaLoadT{font:900 clamp(24px,7vw,48px) 'Arial Black',sans-serif;color:#ffd24a;text-shadow:3px 3px 0 #000}
+#betaLoadS{font:700 14px system-ui,Arial,sans-serif;color:#fff}
+#betaLoadBar{width:min(70vw,360px);height:12px;border-radius:8px;background:#22303f;overflow:hidden;border:2px solid #fff}
+#betaLoadF{display:block;height:100%;width:0%;background:#ffd24a;transition:width .15s linear}
+</style>
 </head><body>
 <canvas id="c"></canvas>
 <div id="red"></div><div id="hud"><div id="playername"></div><div id="rem"></div><div id="feed"></div><div id="gemlog"></div><div id="lc"></div><div id="zp"><span id="zt"></span><i><b id="zb"></b></i></div><div id="boss"><i id="bf"></i></div><div id="hp"></div><div id="at"></div><div id="tvh"></div><div id="pu"></div>
@@ -339,7 +359,10 @@ body.editing #menu{display:none!important}
 <div id="volp"><div id="volc"><div id="volt"></div><div><div id="voll"><span id="vollt"></span><span id="volv"></span></div><input type="range" id="volr" min="0" max="100" step="5"></div><div id="volb"><div class="vbtn t1" id="voltest"></div><div class="vbtn t2" id="volok"></div></div></div></div>
 <div id="rwp"><div id="rwh"><div id="rwclose"><svg viewBox="0 0 24 24"><path d="M15.5 3 6 12l9.5 9 2-2L10 12l7.5-7z"/></svg></div><div id="rwt"></div><div id="rwc"></div></div><div id="rwbody"></div></div>
 <div id="edbg"></div><div id="edui"><div id="edt"><b id="edtt"></b><span id="edth"></span></div><div id="edc"><button class="edr" id="edm" disabled>&minus;</button><input type="range" id="eds" min="40" max="260" step="2" value="100" disabled><button class="edr" id="edp" disabled>+</button><span id="edv">—</span></div><div id="edb"><div class="edbtn" id="edrs"></div><div class="edbtn no" id="edcn"></div><div class="edbtn ok" id="edok"></div></div></div>
-<div id="ptime"></div><div id="menu"><div id="lg"><div class="lg" data-l="es">ES</div><div class="lg" data-l="en">EN</div><div class="lgs" id="svb"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div></div><h1>CRAZY CATTLE 3D</h1><div id="namebox"><label for="username">NOMBRE DE USUARIO</label><input id="username" type="text" maxlength="16" autocomplete="nickname" autocapitalize="off" spellcheck="false" placeholder="Tu nombre"></div><button id="onlinePublicBtn" type="button">🌐 PARTIDAS PÚBLICAS</button><button id="p2dBtn" type="button">Pelea 2D (acceso anticipado)</button><button id="escuelaBtn" type="button" style="flex:none;width:min(88vw,360px);min-height:46px;padding:11px 16px;border:2px solid #9be15d;border-radius:12px;background:#10261a;color:#9be15d;font:900 15px 'Arial Black',sans-serif;box-shadow:0 4px 0 #2d7a3a;cursor:pointer">Odio el pasto</button><script>document.getElementById('escuelaBtn').addEventListener('click',function(){location.href='escuela.html'+location.search;});</script><div id="lv"></div>
+<div id="ptime"></div><div id="betaLoad"><div id="betaLoadT">BETA TEST</div><div id="betaLoadS">Checking for updates…</div><div id="betaLoadBar"><i id="betaLoadF"></i></div></div>
+<div id="betaPanel"><div id="betaBox"><h2>Beta test</h2><div id="betaMsg">Enter the admin key to unlock updates.</div><input id="betaKey" type="password" autocomplete="off" spellcheck="false" placeholder="Admin key"><div id="betaRow"><button id="betaOk" type="button">Unlock</button><button id="betaLock" type="button">Lock</button><button id="betaClose" type="button">Close</button></div></div></div>
+<div id="menu"><div id="lg"><div class="lg" data-l="es">ES</div><div class="lg" data-l="en">EN</div><div class="lgs" id="svb"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div></div><h1>CRAZY CATTLE 3D</h1><div id="namebox"><label for="username">NOMBRE DE USUARIO</label><input id="username" type="text" maxlength="16" autocomplete="nickname" autocapitalize="off" spellcheck="false" placeholder="Tu nombre"></div><button id="onlinePublicBtn" type="button">🌐 PARTIDAS PÚBLICAS</button><button id="p2dBtn" type="button">Pelea 2D (acceso anticipado)</button><button id="escuelaBtn" type="button" style="flex:none;width:min(88vw,360px);min-height:46px;padding:11px 16px;border:2px solid #9be15d;border-radius:12px;background:#10261a;color:#9be15d;font:900 15px 'Arial Black',sans-serif;box-shadow:0 4px 0 #2d7a3a;cursor:pointer">Odio el pasto</button><script>document.getElementById('escuelaBtn').addEventListener('click',function(){location.href='escuela.html'+location.search;});</script>
+<button id="betaBtn" type="button">Beta test</button><div id="lv"></div>
  <div id="mrow"><div id="shopb"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1a00" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="t_shop"></span><span id="mc"></span></div><div id="rwb"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="t_rw"></span><i id="rwdot"></i></div><div id="ctlb"><svg viewBox="0 0 24 24"><path d="M12 2 8.5 5.5h2.2v4H6.7V7.3L3.2 10.8 6.7 14.3V12h4v4H8.5L12 19.5 15.5 16h-2.2v-4h4v2.3l3.5-3.5-3.5-3.5v2.2h-4v-4h2.2z"/></svg><span id="t_ctl"></span></div></div>
  <div id="mode"><div id="mt"><span id="t_mt">1 VS TODAS</span><i id="sw"></i></div><div id="mb"><span id="t_mb">JEFE: OVEJA MAGMA</span><i id="sw2"></i></div>
 <div id="mcl"><span id="t_mcl">JEFE FINAL ORIGINAL</span><i id="sw4"></i></div>
@@ -7568,6 +7591,238 @@ walk(document.body);
   setInterval(()=>{ enviar(false); pintarId(); }, 30000);
   addEventListener('pagehide', ()=>enviar(true));
   document.addEventListener('visibilitychange', ()=>{ if (document.hidden) enviar(true); else enviar(false); });
+})();
+</script>
+<script id="ccBetaUpdater">
+// BETA TEST: private updater. Unlock with the admin key to check and apply game updates.
+(() => {
+  const UPDATER_VERSION=1;
+  const API = /discordsays\.com$/.test(location.hostname)
+    ? location.origin + '/supabase/functions/v1/updates'
+    : 'https://jwnhdaqkgspxgycikdfq.supabase.co/functions/v1/updates';
+  const KEY_STORE = 'cc_beta_key';
+  const CACHE = 'cc-beta-updater-v1';
+  const DIR = location.href.replace(/[^/]*$/, '');
+  const K_BASE = DIR + '__cc_beta_base';
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } },
+    set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+  };
+  let busy = false;
+
+  function setLoad(on, title, sub, frac) {
+    const el = $('betaLoad');
+    if (!el) return;
+    if (title) $('betaLoadT').textContent = title;
+    if (typeof sub === 'string') $('betaLoadS').textContent = sub;
+    if (typeof frac === 'number') $('betaLoadF').style.width = Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%';
+    el.classList.toggle('on', !!on);
+  }
+  async function hashHex(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  async function cachePut(key, text, ver) {
+    try {
+      const c = await caches.open(CACHE);
+      await c.put(key, new Response(text, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Version': String(ver) } }));
+      return true;
+    } catch (e) { return false; }
+  }
+  async function cacheGet(key) {
+    try {
+      const c = await caches.open(CACHE);
+      const r = await c.match(key);
+      if (!r) return null;
+      return { text: await r.text(), version: +r.headers.get('X-Version') || 0 };
+    } catch (e) { return null; }
+  }
+  async function api(path, opt) {
+    opt = opt || {};
+    const key = opt.key || store.get(KEY_STORE);
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), opt.timeout || 15000);
+    try {
+      return await fetch(API + path, {
+        method: opt.method || 'GET',
+        cache: 'no-store',
+        signal: ctrl.signal,
+        headers: Object.assign({ 'X-Admin': key }, opt.headers || {}),
+        body: opt.body
+      });
+    } finally { clearTimeout(t); }
+  }
+  async function swSend(msg) {
+    if (!('serviceWorker' in navigator)) return false;
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      const sw = reg.active;
+      if (!sw) return false;
+      return await new Promise((res) => {
+        const ch = new MessageChannel();
+        const t = setTimeout(() => res(false), 6000);
+        ch.port1.onmessage = (e) => { clearTimeout(t); res(!!e.data); };
+        sw.postMessage(msg, [ch.port2]);
+      });
+    } catch (e) { return false; }
+  }
+  async function swReady() {
+    if (!('serviceWorker' in navigator) || !window.isSecureContext) return false;
+    try {
+      await navigator.serviceWorker.register('updater-sw.js', { scope: './' });
+      await navigator.serviceWorker.ready;
+      if (!navigator.serviceWorker.controller) {
+        await new Promise((res) => {
+          const t = setTimeout(res, 4000);
+          navigator.serviceWorker.addEventListener('controllerchange', () => { clearTimeout(t); res(); }, { once: true });
+        });
+      }
+      return !!navigator.serviceWorker.controller;
+    } catch (e) { return false; }
+  }
+
+  async function applyUpdate(man) {
+    const M = +man.version;
+    setLoad(true, 'BETA TEST', 'Preparing update v' + M + '…', 0.05);
+    const ready = await swReady();
+    if (!ready) throw new Error('local service is not available');
+    let html = null;
+    const base = await cacheGet(K_BASE);
+    if (base && base.version === UPDATER_VERSION) {
+      html = base.text;
+      const hist = Array.isArray(man.history) ? man.history : [];
+      let v = UPDATER_VERSION;
+      let guard = 0;
+      while (v < M && guard++ < 500) {
+        const step = hist.find((x) => +x.from === v);
+        if (!step) { html = null; break; }
+        setLoad(true, 'BETA TEST', 'Applying update ' + step.from + ' → ' + step.to + '…', 0.5);
+        for (const c of (step.replaces || [])) {
+          if (!c || typeof c.find !== 'string' || !c.find.length || typeof c.replace !== 'string') { html = null; break; }
+          const parts = html.split(c.find);
+          if (parts.length !== 2) { html = null; break; }
+          html = parts[0] + c.replace + parts[1];
+        }
+        if (!html) break;
+        v = +step.to;
+      }
+      if (html && v !== M) html = null;
+      if (html && (await hashHex(html)) !== man.sha256) html = null;
+    }
+    if (!html) {
+      setLoad(true, 'BETA TEST', 'Downloading the new version…', 0.3);
+      const r = await api('/file?path=index.html', { timeout: 180000 });
+      if (!r.ok) throw new Error('download failed (' + r.status + ')');
+      html = await r.text();
+      if ((await hashHex(html)) !== man.sha256) throw new Error('download check failed');
+    }
+    if (!html.includes('const UPDATER_VERSION=' + M + ';')) throw new Error('version number not found');
+    setLoad(true, 'BETA TEST', 'Installing update v' + M + '…', 0.9);
+    await cachePut(K_BASE, html, M);
+    const ok = await swSend({ type: 'cc-beta-set', html });
+    if (!ok) throw new Error('local save failed');
+    location.reload();
+  }
+
+  async function checkUpdates(fromUnlock) {
+    if (!store.get(KEY_STORE) || busy) return;
+    busy = true;
+    try {
+      setLoad(true, 'BETA TEST', 'Checking for updates…', 0.02);
+      let r = null;
+      try { r = await api('/latest', { timeout: 8000 }); } catch (e) { r = null; }
+      if (!r) { if (fromUnlock) setMsg('Offline: cannot reach the update API.'); return; }
+      if (r.status === 401) { store.del(KEY_STORE); if (fromUnlock) setMsg('Wrong admin key.'); return; }
+      if (!r.ok) { if (fromUnlock) setMsg('Update API error (' + r.status + ').'); return; }
+      const man = await r.json();
+      const M = +man.version || 0;
+      if (M > UPDATER_VERSION) {
+        await applyUpdate(man);
+        return;
+      }
+      // No new version. Keep a local copy of the current page so future updates need no full download.
+      const base = await cacheGet(K_BASE);
+      if (!base || base.version !== UPDATER_VERSION) {
+        setLoad(true, 'BETA TEST', 'Saving a local copy of the game…', 0.35);
+        try {
+          const fr = await api('/file?path=index.html', { timeout: 180000 });
+          if (fr.ok) {
+            const html = await fr.text();
+            if ((await hashHex(html)) === man.sha256) await cachePut(K_BASE, html, UPDATER_VERSION);
+          }
+        } catch (e) {}
+      }
+    } catch (e) {
+      const msg = 'Update failed: ' + (e && e.message ? e.message : e);
+      if ($('betaPanel') && $('betaPanel').classList.contains('on')) setMsg(msg);
+      setLoad(true, 'BETA TEST', msg + ' — starting the current version…', 0);
+      await new Promise((res) => setTimeout(res, 2500));
+    } finally {
+      busy = false;
+      setLoad(false);
+    }
+  }
+
+  function setMsg(t) { const el = $('betaMsg'); if (el) el.textContent = t; }
+  function refreshPanel() {
+    const on = !!store.get(KEY_STORE);
+    setMsg('Version ' + UPDATER_VERSION + ' · ' + (on ? 'unlocked for this tab.' : 'Enter the admin key to unlock updates.'));
+    $('betaLock').style.display = on ? '' : 'none';
+    $('betaKey').style.display = on ? 'none' : '';
+    $('betaOk').style.display = on ? 'none' : '';
+  }
+  function openPanel() {
+    $('betaPanel').classList.add('on');
+    refreshPanel();
+    const k = $('betaKey');
+    if (k && k.style.display !== 'none') setTimeout(() => { try { k.focus(); } catch (e) {} }, 50);
+  }
+  function closePanel() { $('betaPanel').classList.remove('on'); }
+
+  async function unlock() {
+    const k = ($('betaKey').value || '').trim();
+    if (!k) { setMsg('Type the admin key.'); return; }
+    setMsg('Checking the key…');
+    let r = null;
+    try { r = await api('/latest', { key: k, timeout: 10000 }); } catch (e) {}
+    if (!r) { setMsg('Cannot reach the update API. Check your connection.'); return; }
+    if (r.status === 401) { setMsg('Wrong admin key.'); return; }
+    if (!r.ok) { setMsg('Update API error (' + r.status + ').'); return; }
+    store.set(KEY_STORE, k);
+    $('betaKey').value = '';
+    try {
+      const man = await r.json();
+      setMsg('Unlocked. Version ' + UPDATER_VERSION + (man.version > UPDATER_VERSION ? ' — update v' + man.version + ' found.' : ' is up to date.'));
+    } catch (e) { setMsg('Unlocked.'); }
+    closePanel();
+    checkUpdates(true);
+  }
+  async function lock() {
+    store.del(KEY_STORE);
+    try { await swSend({ type: 'cc-beta-off' }); } catch (e) {}
+    location.reload();
+  }
+
+  function bind() {
+    if ($('betaBtn')) $('betaBtn').addEventListener('click', openPanel);
+    if ($('betaClose')) $('betaClose').addEventListener('click', closePanel);
+    if ($('betaOk')) $('betaOk').addEventListener('click', unlock);
+    if ($('betaLock')) $('betaLock').addEventListener('click', lock);
+    if ($('betaKey')) $('betaKey').addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
+    if ($('betaPanel')) $('betaPanel').addEventListener('click', (e) => { if (e.target === $('betaPanel')) closePanel(); });
+  }
+  function boot() {
+    bind();
+    if (!store.get(KEY_STORE)) {
+      swSend({ type: 'cc-beta-off' }).catch(() => {});
+      return;
+    }
+    checkUpdates(false);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body></html>
