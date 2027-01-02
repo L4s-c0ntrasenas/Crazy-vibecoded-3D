@@ -1,8 +1,8 @@
 {
-  "version": 3,
-  "updated": "2027-01-02T17:52:37.373Z",
+  "version": 4,
+  "updated": "2027-01-02T18:56:21.837Z",
   "html": "index.html",
-  "sha256": "3c3d4669f0d66404961a073159b1b73aab25280828cca45d012114a21f5fc17d",
+  "sha256": "20cbb0176ff24f8f9e4c74c0552b82e5e329ace413a63bad980a3671e1fb2c1e",
   "history": [
     {
       "from": 1,
@@ -29,6 +29,28 @@
         {
           "find": "const UPDATER_VERSION=2;",
           "replace": "const UPDATER_VERSION=3;"
+        }
+      ]
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "replaces": [
+        {
+          "find": "function skinS(s,k){const m=skinMat(k);s.gk=(k===11);s.m.traverse(o=>{if(o.isMesh)o.material=m})}",
+          "replace": "function skinS(s,k){const m=skinMat(k);s.gk=(k===11);s.m.traverse(o=>{if(o.isMesh)o.material=m})}\n s.cr=crIs(k);\n// ---- skin Coderot sheep: partículas glitch ----\nconst CRFILE='1798824288968';let CRK=-1;\nfunction crIs(k){if(CRK<0&&typeof A!=='undefined')for(let i=0;i<A.sk.length;i++)if(String(A.sk[i]).includes(CRFILE)){CRK=i;break}return k===CRK}\nconst CRN=160,CRP=[],CRC=[[0,.95,1],[1,.15,.6],[.25,1,.35],[0.62,.2,1],[1,1,1],[1,.15,.15]];\nlet CRPTS=null,CRGEO=null,CRPOS=null,CRCOL=null;\nfunction crInit(){if(CRPTS)return;const g=new THREE.BufferGeometry();CRPOS=new Float32Array(CRN*3);CRCOL=new Float32Array(CRN*3);\n for(let i=0;i<CRN;i++){CRPOS[i*3+1]=-999;CRP.push({life:0,max:1,x:0,y:-999,z:0,vx:0,vy:0,vz:0,r:0,g:0,b:0,ph:0,bl:.1})}\n g.setAttribute('position',new THREE.BufferAttribute(CRPOS,3));g.setAttribute('color',new THREE.BufferAttribute(CRCOL,3));\n const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(1,1,6,6);\n const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;\n const m=new THREE.PointsMaterial({size:.42,map:t,vertexColors:true,transparent:true,opacity:1,depthWrite:false,sizeAttenuation:true,blending:THREE.AdditiveBlending});\n CRGEO=g;CRPTS=new THREE.Points(g,m);CRPTS.frustumCulled=false;CRPTS.renderOrder=6;CRPTS.visible=false;sc.add(CRPTS)}\nfunction crSpawn(s){let i=-1;for(let j=0;j<CRN;j++)if(CRP[j].life<=0){i=j;break}if(i<0)return;\n const q=CRP[i],a=Math.random()*6.283,r=.5+Math.random()*1.1,cc=CRC[Math.random()*CRC.length|0];\n q.x=s.x+Math.cos(a)*r;q.z=s.z+Math.sin(a)*r;q.y=(s.y||0)+.25+Math.random()*1.9;\n q.vx=(Math.random()-.5)*1.8+(s.vx||0)*.35;q.vy=.6+Math.random()*1.4;q.vz=(Math.random()-.5)*1.8+(s.vz||0)*.35;\n q.life=q.max=.28+Math.random()*.55;q.r=cc[0];q.g=cc[1];q.b=cc[2];q.ph=Math.random()*6.283;q.bl=.06+Math.random()*.09}\nfunction crTick(dt){let n=0;if(typeof S!=='undefined')for(const s of S){if(!s||!s.alive||!s.cr||!s.m||!s.m.visible)continue;n++;s.crA=(s.crA||0)+dt*26;let e=0;while(s.crA>=1&&e<4){s.crA--;e++;crInit();crSpawn(s)}}\n if(!CRPTS)return;let any=n>0;if(!any)for(let i=0;i<CRN;i++)if(CRP[i].life>0){any=true;break}CRPTS.visible=any;if(!any)return;\n for(let i=0;i<CRN;i++){const q=CRP[i],o=i*3;if(q.life>0){q.life-=dt;if(q.life<=0){CRPOS[o+1]=-999;CRCOL[o]=CRCOL[o+1]=CRCOL[o+2]=0;continue}\n  q.x+=q.vx*dt;q.z+=q.vz*dt;q.y+=q.vy*dt;q.vy-=2.6*dt;\n  const on=Math.sin((q.max-q.life)*q.bl*60+q.ph)>-.15,f=Math.min(1,q.life*5)*(on?1:.12);\n  CRPOS[o]=q.x;CRPOS[o+1]=q.y;CRPOS[o+2]=q.z;CRCOL[o]=q.r*f;CRCOL[o+1]=q.g*f;CRCOL[o+2]=q.b*f\n }else CRPOS[o+1]=-999}\n CRGEO.attributes.position.needsUpdate=true;CRGEO.attributes.color.needsUpdate=true}\n"
+        },
+        {
+          "find": "if(k<0){s.gk=false;if(s.mpSkinId)",
+          "replace": "if(k<0){s.gk=false;s.cr=false;if(s.mpSkinId)"
+        },
+        {
+          "find": " engHud();$('rem').innerHTML=n+' '+T('remain');\n $('feed').textContent=feed;\n rd.render(sc,cam);\n if(FEXLAG)fexLagFrame();\n}",
+          "replace": " engHud();$('rem').innerHTML=n+' '+T('remain');\n $('feed').textContent=feed;\n crTick(dt);\n rd.render(sc,cam);\n if(FEXLAG)fexLagFrame();\n}"
+        },
+        {
+          "find": "const UPDATER_VERSION=3;",
+          "replace": "const UPDATER_VERSION=4;"
         }
       ]
     }
