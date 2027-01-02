@@ -1,8 +1,8 @@
 {
-  "version": 4,
-  "updated": "2027-01-02T18:56:21.837Z",
+  "version": 5,
+  "updated": "2027-01-02T19:03:53.772Z",
   "html": "index.html",
-  "sha256": "20cbb0176ff24f8f9e4c74c0552b82e5e329ace413a63bad980a3671e1fb2c1e",
+  "sha256": "0e32709076022ac82ac741a0933a3ac7e66120d869246fa596180d5a8ed22145",
   "history": [
     {
       "from": 1,
@@ -51,6 +51,20 @@
         {
           "find": "const UPDATER_VERSION=3;",
           "replace": "const UPDATER_VERSION=4;"
+        }
+      ]
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "replaces": [
+        {
+          "find": "function skinS(s,k){const m=skinMat(k);s.gk=(k===11);s.m.traverse(o=>{if(o.isMesh)o.material=m})}\n s.cr=crIs(k);\n",
+          "replace": "function skinS(s,k){const m=skinMat(k);s.gk=(k===11);s.m.traverse(o=>{if(o.isMesh)o.material=m});s.cr=crIs(k)}\n"
+        },
+        {
+          "find": "const UPDATER_VERSION=4;",
+          "replace": "const UPDATER_VERSION=5;"
         }
       ]
     }
