@@ -103,6 +103,7 @@ Limits: 1 to 30 changes, max 50,000 chars per string, max 300,000 chars total.
 - `GET /file?path=...` — public, returns a repo file, header `X-Sha256`.
 - `GET /files` — admin, list of repo files.
 - `POST /put?path=...&message=...` — admin, raw text body writes a repo file other than `index.html` / `update.json`. Use it for `updater-sw.js`, `AGENTS.md`, `skins.json`, etc.
+- `DELETE /put?path=...` — admin, deletes a repo file other than `index.html` / `update.json`. Use it to remove temporary files.
 
 ### Checks after a publish
 
