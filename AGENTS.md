@@ -2,6 +2,14 @@
 
 Important facts for AI agents that change this repository. Keep this file up to date when the game, the APIs or the updater change.
 
+## Required: announce every update on Discord
+
+Every update must send a message in English to the Discord channel `cv3d-news`, ping `@CV3D` and say what changed.
+
+- `POST /publish` (updates function) sends it automatically. The payload must include `notes`: a string or array of short strings, in English.
+- If you change the game any other way, call `POST /announce` with `{"notes": ["..."]}` and the `X-Admin` header.
+- If `discord.sent` is false, fix the problem and call `/announce`. Do not publish again.
+
 ## Project
 
 - **Crazy Vibecoded 3D** is a browser 3D sheep battle game (Three.js), mostly one big page.
@@ -85,7 +93,7 @@ curl -s -X POST \
   https://jwnhdaqkgspxgycikdfq.supabase.co/functions/v1/updates/publish
 ```
 
-`payload.json`: `{ "message": "Short title", "changes": [ { "find": "...", "replace": "..." } ] }`
+`payload.json`: `{ "message": "Short title", "notes": ["What changed, in English"], "changes": [ { "find": "...", "replace": "..." } ] }`
 
 What `/publish` does:
 1. Reads `update.json` and `index.html`; stops with 409 if `index.html` SHA-256 does not match the manifest.
