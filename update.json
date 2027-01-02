@@ -1,8 +1,8 @@
 {
-  "version": 2,
-  "updated": "2027-01-02T17:48:58.608Z",
+  "version": 3,
+  "updated": "2027-01-02T17:52:37.373Z",
   "html": "index.html",
-  "sha256": "4584e4a676550525a491f6b1eb7bc2079966a63ffbc57406cefdfc37b6f5461c",
+  "sha256": "3c3d4669f0d66404961a073159b1b73aab25280828cca45d012114a21f5fc17d",
   "history": [
     {
       "from": 1,
@@ -15,6 +15,20 @@
         {
           "find": "const UPDATER_VERSION=1;",
           "replace": "const UPDATER_VERSION=2;"
+        }
+      ]
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "replaces": [
+        {
+          "find": "</title><!-- beta-update-test -->",
+          "replace": "</title>"
+        },
+        {
+          "find": "const UPDATER_VERSION=2;",
+          "replace": "const UPDATER_VERSION=3;"
         }
       ]
     }
