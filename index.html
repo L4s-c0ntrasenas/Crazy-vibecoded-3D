@@ -4846,7 +4846,7 @@ const STK=STKIMG.map((_,i)=>i),STK_P=60;
 const STKPRS={};const STKPR=k=>STKPRS[k]??STK_P;
 // ---- stickers subidos desde la web (stickers.json) ----
 try{const x=new XMLHttpRequest();x.open('GET','stickers.json?t='+Date.now(),false);x.send();
- if(x.status===200)for(const q of JSON.parse(x.responseText)){const k=STKIMG.length;STKIMG.push(q.file);STK.push(k);if(q.price)STKPRS[k]=q.price;I.es.stkn[k]=I.en.stkn[k]=q.name}}catch(e){console.warn('stickers.json',e)}
+ if(x.status===200)for(const q of JSON.parse(x.responseText)){const k=STKIMG.length;STKIMG.push(q.file+(q.file.includes('?')?'&':'?')+'t='+Date.now());STK.push(k);if(q.price)STKPRS[k]=q.price;I.es.stkn[k]=I.en.stkn[k]=q.name}}catch(e){console.warn('stickers.json',e)}
 const stkImg=(k,c)=>{const i=new Image();i.src=STKIMG[k];i.draggable=false;if(c)i.className=c;return i};
 let ownS=[],shopTab='sk',SLOTS=[-1,-1,-1,-1,-1];
 try{ownS=JSON.parse(localStorage.getItem('cc_ownS')||'[]');}catch(e){}
@@ -4857,7 +4857,7 @@ const GLK=A.sk.length;A.sk.push("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQAB
 I.es.sn[GLK]='???';I.en.sn[GLK]='???';
 // ---- skins subidas desde la web (skins.json) ----
 try{const x=new XMLHttpRequest();x.open('GET','skins.json?t='+Date.now(),false);x.send();
- if(x.status===200)for(const q of JSON.parse(x.responseText)){const k=A.sk.length;A.sk.push(q.file);SKO.push(k);if(q.price)PRS[k]=q.price;if(q.kills)SKREQ[k]=q.kills;I.es.sn[k]=I.en.sn[k]=q.name}}catch(e){console.warn('skins.json',e)}
+ if(x.status===200)for(const q of JSON.parse(x.responseText)){const k=A.sk.length;A.sk.push(q.file+(q.file.includes('?')?'&':'?')+'t='+Date.now());SKO.push(k);if(q.price)PRS[k]=q.price;if(q.kills)SKREQ[k]=q.kills;I.es.sn[k]=I.en.sn[k]=q.name}}catch(e){console.warn('skins.json',e)}
 // ---- DEBUG (solo creador Los_equisde): monedas infinitas para probar la tienda ----
 // Con monedas infinitas: comprar no cuesta nada, no hay cooldown de stickers y lo comprado así queda marcado en FREE para poder quitarlo.
 let INF_FLAG=false,FREE={sk:[],st:[]};
