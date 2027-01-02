@@ -34,5 +34,10 @@
   "file": "skins/jestersheep.png",
   "price": 0,
   "kills": 250
+ },
+ {
+  "name": "sheep of paper",
+  "file": "skins/1798919649303.png",
+  "price": 200
  }
 ]
