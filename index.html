@@ -4238,8 +4238,7 @@ const SKM=[];
 function skinMat(k){return SKM[k]||(SKM[k]=(()=>{let o;sheepM.traverse(x=>{if(x.isMesh&&!o)o=x});const m=o.material.clone(),t=tl.load(A.sk[k]);
  t.flipY=false;t.encoding=o.material.map?o.material.map.encoding:THREE.LinearEncoding;t.minFilter=t.magFilter=THREE.LinearFilter;t.generateMipmaps=false;
  m.map=t;m.side=THREE.DoubleSide;return m})())}
-function skinS(s,k){const m=skinMat(k);s.gk=(k===11);s.m.traverse(o=>{if(o.isMesh)o.material=m})}
- s.cr=crIs(k);
+function skinS(s,k){const m=skinMat(k);s.gk=(k===11);s.m.traverse(o=>{if(o.isMesh)o.material=m});s.cr=crIs(k)}
 // ---- skin Coderot sheep: partículas glitch ----
 const CRFILE='1798824288968';let CRK=-1;
 function crIs(k){if(CRK<0&&typeof A!=='undefined')for(let i=0;i<A.sk.length;i++)if(String(A.sk[i]).includes(CRFILE)){CRK=i;break}return k===CRK}
@@ -7624,7 +7623,7 @@ walk(document.body);
 <script id="ccBetaUpdater">
 // BETA TEST: private updater. Unlock with the admin key to check and apply game updates.
 (() => {
-  const UPDATER_VERSION=4;
+  const UPDATER_VERSION=5;
   const API = /discordsays\.com$/.test(location.hostname)
     ? location.origin + '/supabase/functions/v1/updates'
     : 'https://jwnhdaqkgspxgycikdfq.supabase.co/functions/v1/updates';
