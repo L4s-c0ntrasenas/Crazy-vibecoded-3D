@@ -28,5 +28,11 @@
   "name": "Coderot sheep",
   "file": "skins/1798824288968.png",
   "price": 404
+ },
+ {
+  "name": "Jester sheep",
+  "file": "skins/jestersheep.png",
+  "price": 0,
+  "kills": 250
  }
 ]
