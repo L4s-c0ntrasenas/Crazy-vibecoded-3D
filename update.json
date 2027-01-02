@@ -1,7 +1,22 @@
 {
-  "version": 1,
-  "updated": "2027-01-02T18:00:00.000Z",
+  "version": 2,
+  "updated": "2027-01-02T17:48:58.608Z",
   "html": "index.html",
-  "sha256": "088972dbf1602953aa58abacf71c94bf81c7c3259f4277ddd3692c619c7c6826",
-  "history": []
+  "sha256": "4584e4a676550525a491f6b1eb7bc2079966a63ffbc57406cefdfc37b6f5461c",
+  "history": [
+    {
+      "from": 1,
+      "to": 2,
+      "replaces": [
+        {
+          "find": "</title>",
+          "replace": "</title><!-- beta-update-test -->"
+        },
+        {
+          "find": "const UPDATER_VERSION=1;",
+          "replace": "const UPDATER_VERSION=2;"
+        }
+      ]
+    }
+  ]
 }
