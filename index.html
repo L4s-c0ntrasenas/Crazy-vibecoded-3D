@@ -4058,6 +4058,7 @@ let lang='es';try{lang=localStorage.getItem('cc_lang')||((navigator.language||'e
 const T=k=>I[lang][k];
 Object.assign(I.es,{tabSk:'SKINS',tabSt:'STICKERS',stkn:['¡Estoy muerto!','¡Fuiste tú!','¡Me destrozaron!','¡Buen equipo!','¡Me dormí!','¡Sal de ahí!','¿¡No puede ser!?','¡A bailar!','¡JAJAJA!','¿¡Qué!?','¡Eso sí que no!','Buuuaaa','¡Demasiado genial!','¿¡Eh!?','¡En llamas!','¡BOOM!'],stkInfo:p=>'Cada sticker cuesta '+p+' monedas · Equipado, flota sobre tu oveja y lo ven los demás jugadores · Toca un sticker equipado para quitarlo',stkBought:'¡Sticker comprado y equipado!',stkEq:'EQUIPADO'});
 Object.assign(I.en,{tabSk:'SKINS',tabSt:'STICKERS',stkn:['I\'m dead!','It was you!','I got wrecked!','Good team!','I fell asleep!','Get out of there!','No way?!','Dance time!','Hahaha!','What?!','Oh no you don\'t!','Boo hoo!','Too cool!','Huh?!','On fire!','Boom!'],stkInfo:p=>'Each sticker costs '+p+' coins · When equipped it floats above your sheep and other players can see it · Tap an equipped sticker to remove it',stkBought:'Sticker bought and equipped!',stkEq:'EQUIPPED'});
+Object.assign(I.es,{skReq:n=>n+' bajas',skLocked:n=>'Consigue '+n+' bajas para desbloquear esta skin',skGift:'¡Skin desbloqueada:'});Object.assign(I.en,{skReq:n=>n+' kills',skLocked:n=>'Get '+n+' kills to unlock this skin',skGift:'Skin unlocked:'});
 Object.assign(I.es,{outN:n=>n+' ha sido eliminada.'});Object.assign(I.en,{outN:n=>n+' has been eliminated.'});
 Object.assign(I.es,{emoCd:n=>'Espera '+n+' s para usar otro sticker'});Object.assign(I.en,{emoCd:n=>'Wait '+n+'s to use another sticker'});
 Object.assign(I.es,{stkInfo:p=>'Cada sticker cuesta '+p+' monedas · Toca USAR para colocarlo en un espacio de tu ruleta (botón de arriba a la izquierda en partida) · Si el espacio está ocupado, se cambia por este',stkBought:'¡Sticker comprado! Toca USAR para ponerlo en tu ruleta',inWheel:'EN RULETA',pickTitle:'ELIGE UN ESPACIO DE LA RULETA',pickEmpty:'Vacío',cancel:'CANCELAR',placed:n=>'Sticker colocado en el espacio '+n,wheelEmpty:'Espacio vacío · colócale un sticker desde la tienda',wheelT:'RULETA DE STICKERS'});
@@ -4835,7 +4836,7 @@ const COIN_N=10,COIN_T=180,SKIN_P=20; // 10 monedas cada 3 min jugados (se pagan
 const COINSVG='<svg class="ci" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd24a" stroke="#8a5a00" stroke-width="2"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#c98a00" stroke-width="1.6"/></svg>';
 const SHEEPSVG='<svg viewBox="0 0 60 70" style="width:80%;height:80%"><g fill="#f4f1e8" stroke="#333" stroke-width="2"><circle cx="18" cy="28" r="11"/><circle cx="30" cy="22" r="12"/><circle cx="42" cy="28" r="11"/><circle cx="22" cy="40" r="11"/><circle cx="38" cy="40" r="11"/></g><ellipse cx="30" cy="38" rx="9" ry="11" fill="#e9dccb" stroke="#333" stroke-width="2"/><circle cx="26" cy="35" r="1.6" fill="#222"/><circle cx="34" cy="35" r="1.6" fill="#222"/><rect x="21" y="52" width="4" height="12" rx="2" fill="#333"/><rect x="35" y="52" width="4" height="12" rx="2" fill="#333"/></svg>';
 const SKO=[-1,2,3,4,5,1,0,6,7,8,9]; // -1 = oveja clásica (gratis); 0-9 = índices de A.sk (6-9: nuevas, 40 monedas)
-const PRS={};const PR=k=>PRS[k]??(k>=6?40:SKIN_P);
+const PRS={};const PR=k=>PRS[k]??(k>=6?40:SKIN_P);const SKREQ={};
 let coins=0,awd=0,awm=0,own=[],EQ=-1;
 try{coins=+localStorage.getItem('cc_coins')||0;awd=+localStorage.getItem('cc_awd')||0;{const a2=localStorage.getItem('cc_awm');awm=a2===null?awd*5:(+a2||0)}own=JSON.parse(localStorage.getItem('cc_own')||'[]');EQ=+(localStorage.getItem('cc_eq')??-1)}catch(e){}
 if(!Array.isArray(own))own=[];if(!own.includes(EQ))EQ=-1;
@@ -4856,7 +4857,7 @@ const GLK=A.sk.length;A.sk.push("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQAB
 I.es.sn[GLK]='???';I.en.sn[GLK]='???';
 // ---- skins subidas desde la web (skins.json) ----
 try{const x=new XMLHttpRequest();x.open('GET','skins.json?t='+Date.now(),false);x.send();
- if(x.status===200)for(const q of JSON.parse(x.responseText)){const k=A.sk.length;A.sk.push(q.file);SKO.push(k);if(q.price)PRS[k]=q.price;I.es.sn[k]=I.en.sn[k]=q.name}}catch(e){console.warn('skins.json',e)}
+ if(x.status===200)for(const q of JSON.parse(x.responseText)){const k=A.sk.length;A.sk.push(q.file);SKO.push(k);if(q.price)PRS[k]=q.price;if(q.kills)SKREQ[k]=q.kills;I.es.sn[k]=I.en.sn[k]=q.name}}catch(e){console.warn('skins.json',e)}
 // ---- DEBUG (solo creador Los_equisde): monedas infinitas para probar la tienda ----
 // Con monedas infinitas: comprar no cuesta nada, no hay cooldown de stickers y lo comprado así queda marcado en FREE para poder quitarlo.
 let INF_FLAG=false,FREE={sk:[],st:[]};
@@ -4882,6 +4883,7 @@ const stkMats=[];
 function stkMat(k){if(!stkMats[k]){const t=new THREE.TextureLoader().load(STKIMG[k]);stkMats[k]=new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false})}return stkMats[k]}
 const ccSkinId=k=>'CC-SKIN-V1-'+String(k+1).padStart(2,'0');
 window.__ccGetSkinId=()=>ccSkinId(EQ);
+window.__ccGrantSkins=(ids)=>{let ch=false;const names=[];for(const k of ids||[]){if(!Number.isInteger(k)||k<0||k>=A.sk.length)continue;if(!own.includes(k)){own.push(k);ch=true;names.push(T('sn')[k]||'')}}if(ch){saveC();renderShop();toast('🎁 '+T('skGift')+(names.length?' '+names.join(', '):''),1)}return ch};
 function saveC(){try{localStorage.setItem('cc_coins',String(coins));localStorage.setItem('cc_awd',String(awd));localStorage.setItem('cc_awm',String(awm));localStorage.setItem('cc_own',JSON.stringify(own));localStorage.setItem('cc_eq',String(EQ));localStorage.setItem('cc_ownS',JSON.stringify(ownS));localStorage.setItem('cc_slots',JSON.stringify(SLOTS))}catch(e){};window.__ccMpUpdateIdentity?.()}
 let toT=0;function toast(h,w){const e=$('toast');e.innerHTML=h;e.className=w?'w on':'on';clearTimeout(toT);toT=setTimeout(()=>{e.className=''},w?1800:3200)}
 function updCoins(){const cv=infOn()?'∞':coins;$('mc').innerHTML=COINSVG+cv;$('sc').innerHTML=COINSVG+cv;const q=$('rwc');if(q)q.innerHTML=COINSVG+cv}
@@ -5019,12 +5021,14 @@ function renderShop(){const g=$('sg'),st0=g.scrollTop;g.innerHTML='';
   const pv=document.createElement('div');pv.className='skp';if(k<0){pv.classList.add('d');pv.innerHTML=SHEEPSVG}else pv.style.backgroundImage='url(\"'+A.sk[k]+'\")';
   const nm=document.createElement('div');nm.className='skn';nm.textContent=k<0?T('sdef'):T('sn')[k];
   const sid=document.createElement('div');sid.className='skid';sid.textContent='ID: '+ccSkinId(k);
-  const bt=document.createElement('div'),has=k<0||own.includes(k);
+  const bt=document.createElement('div'),has=k<0||own.includes(k),req=SKREQ[k]||0;
   if(EQ===k){bt.className='skb e';bt.textContent='✓ '+T('eqd')}
   else if(has){bt.className='skb u';bt.textContent=T('use')}
+  else if(req){bt.className='skb l';bt.textContent='🔒 '+T('skReq')(req)}
   else{bt.className='skb '+(infOn()||coins>=PR(k)?'p':'l');bt.innerHTML=COINSVG+(infOn()?'∞':PR(k))}
   bt.addEventListener('pointerup',e=>{e.preventDefault();if(EQ===k)return;
    if(has){EQ=k;saveC();renderShop();return}
+   if(req){toast(T('skLocked')(req),1);return}
    if(infOn()){own.push(k);FREE.sk.push(k);EQ=k;saveC();saveF();renderShop();toast(T('bought'));return}
    if(coins<PR(k)){toast(T('need')(PR(k)-coins),1);return}
    coins-=PR(k);own.push(k);EQ=k;saveC();updCoins();renderShop();toast(T('bought'));checkAch()});
@@ -7557,7 +7561,7 @@ walk(document.body);
     last = now; busy = true;
     fetch(URL_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true })
       .then(r => r.ok ? r.json() : null)
-      .then(j => { if (j && j.id) { set('cc_pid', j.id); pintarId(); } })
+      .then(j => { if (j && j.id) { set('cc_pid', j.id); pintarId(); } if (j && Array.isArray(j.nuevas) && j.nuevas.length && typeof window.__ccGrantSkins === 'function') window.__ccGrantSkins(j.nuevas); })
       .catch(()=>{}).finally(()=>{ busy = false });
   }
   try { pintarId(); enviar(true); } catch(e) {}
